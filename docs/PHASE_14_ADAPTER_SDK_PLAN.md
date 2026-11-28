@@ -1,6 +1,6 @@
 # Phase 14 — Universal MOBA Expansion: adapter SDK (owner scope: SDK only)
 
-**Status:** **APPROVED by the owner 2026-11-28**, together with Phases 11–16. **Owner decision on scope: "None yet: SDK only".** This phase builds the adapter SDK, the onboarding specification and the conformance suite, with a demo adapter that exists only in the tests. **No second game is added, and no game other than MLBB is claimed as supported.** IN PROGRESS.
+**Status:** **APPROVED by the owner 2026-11-28**, together with Phases 11–16. **Owner decision on scope: "None yet: SDK only".** This phase builds the adapter SDK, the onboarding specification and the conformance suite, with a demo adapter that exists only in the tests. **No second game is added, and no game other than MLBB is claimed as supported.** **All steps K1–K3 built in code (v38.73–v38.75).** Phase 14 changes nothing on the phone, so it has no phone checklist of its own; its checks run in CI.
 **Based on:** `sphynx-test-branch` at v38.72 (built), read from the code. No phone was used for this plan.
 
 ## 1. Role for this phase (roadmap 3.1)
@@ -34,13 +34,23 @@ The existing kit (`AdapterContractKit`, Phase 2) is the conformance suite: Phase
 
 ## 4. Acceptance criteria (roadmap deliverables)
 
-- [ ] Adapter onboarding specification (K4).
-- [ ] Target-game feasibility reports: a template only; there is no target game by the owner's decision (K4).
+- [ ] Adapter onboarding specification (K4). **Done (v38.75):** `docs/PHASE_14_ADAPTER_ONBOARDING.md` section 1.
+- [ ] Target-game feasibility reports: a template only; there is no target game by the owner's decision (K4). **Done (v38.75):** the template, section 2.
 - [ ] Adapter implementations: MLBB, plus a test-only demo adapter; no new game (K3). **In code (v38.74):** `testing/SdkDemoAdapter` (test only).
 - [ ] Capability manifests (K1). **In code (v38.73):** `universal/sdk/CapabilityManifest` (claims with evidence, unsupported features, source notes, JSON, support-matrix line; tested), `adapters/mlbb/MlbbManifest`, `AdapterContractKit.manifest` (the manifest must match its adapter; no claim without evidence).
 - [ ] Conformance and regression suites (K2, K3). **In code (v38.74):** the kit (`AdapterContractKit`) with its manifest check; `testing/SdkDemoAdapter` (a made-up MOBA, test sources only) passes it and runs through `Coordinator`, `DecisionValidator`, `MatchContext` and `AutonomyGates` (`SecondAdapterTest`); the isolation test checks that the universal code's strings name no MLBB hero, spell, objective or the game itself.
-- [ ] Per-game support matrix (K1, K4).
+- [ ] Per-game support matrix (K1, K4). **Done (v38.75):** section 3 (MLBB supported; the demo adapter is test-only; no other game).
 
 ## 5. Risks
 
 - **A test-only adapter is not a second game.** The support matrix and the guide say so, and nothing in the app names another game.
+
+## 6. Closing record
+
+| Step | Version | State |
+|---|---|---|
+| K1 capability manifest, kit manifest check | 38.73 | In code |
+| K2 test-only second adapter, isolation test | 38.74 | In code |
+| K3 onboarding specification, feasibility template, support matrix | 38.75 | Done |
+
+Every Phase 14 deliverable runs in CI. The roadmap's "additional MOBA adapters" waits for the owner to choose a game; the onboarding specification says how.
