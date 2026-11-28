@@ -46,7 +46,7 @@ object SdkDemoAdapter : GameAdapter<SdkDemoAdapter.Reading> {
         override val objectives = listOf(ObjectiveInfo("drake", "Drake", 300), ObjectiveInfo("titan", "Titan", 1200))
     }
 
-    override fun toUniversal(state: Reading): UniversalMatchState = UniversalMatchState(gameId, state.timeSec * 1000L,
+    override fun toUniversal(state: Reading): UniversalMatchState = UniversalMatchState(gameId, state.timeSec.coerceAtLeast(0) * 1000L,   // an unread clock (-1) is not a negative time
         if (state.inMatch) MatchPhase.IN_MATCH else MatchPhase.UNKNOWN, state.timeSec.takeIf { it >= 0 },
         self = state.hp?.let { UnitState(Side.SELF, UnitKind.CHARACTER, knowledge.matchCharacter(state.character), health = it) },
         units = List(state.enemies) { UnitState(Side.ENEMY, UnitKind.CHARACTER) } + List(state.allies) { UnitState(Side.ALLY, UnitKind.CHARACTER) } +
