@@ -24,6 +24,10 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Phase 15 guide and checklist",
+            "The Phase 15 user guide, the register of what is still experimental and the phone checklist are in " +
+                "docs/PHASE_15_INTELLIGENCE_PLAN.md (sections 6 to 9). Nothing changes in the app.",
+            pr = 174, needsDeviceCheck = true, version = "38.83"),
         Entry("2026-11-28", Kind.NEW, "Gank warning on the floating panel",
             "During a match, the floating panel shows one short line when the experimental gank warning is up: the chance and " +
                 "how many enemies were last seen near you. It is advice only and never acted on. The research behind the " +
