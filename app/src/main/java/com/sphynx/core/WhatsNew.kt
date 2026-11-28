@@ -24,6 +24,10 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Release candidate: test, compatibility and performance report",
+            "docs/PHASE_16_RC_REPORT.md lists what CI tests, which devices and versions have evidence (one phone so far), " +
+                "what was measured and what was not, and the known-issues register. Nothing changes in the app.",
+            pr = 176, needsDeviceCheck = true, version = "38.85"),
         Entry("2026-11-28", Kind.NEW, "Release candidate: security and privacy review",
             "Phase 16 has started. Sphynx prepares a release candidate only: nothing is published. The security and privacy " +
                 "review is in docs/PHASE_16_SECURITY_PRIVACY_REVIEW.md. Its main finding is for you to decide: the debug uploads " +
