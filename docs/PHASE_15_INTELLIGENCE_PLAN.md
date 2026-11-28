@@ -40,7 +40,7 @@
 
 ## 4. Acceptance criteria (roadmap section 6, the Phase 15 portions)
 
-- [ ] Visual recognition and tracking evaluated with documented fixtures and datasets: precision/recall, tracking quality, confidence calibration, failure cases (V1–V3). **V1 in code (v38.76):** `universal/perception/PerceptionMetrics` (IoU-matched precision/recall/F1 per class, reliability bins and expected calibration error, tracking misses / phantoms / identity switches / MOTA; tested).
+- [ ] Visual recognition and tracking evaluated with documented fixtures and datasets: precision/recall, tracking quality, confidence calibration, failure cases (V1–V3). **V2 in code (v38.77):** `ai/PerceptionCheck` + `YoloDetector.detectPicture` (the minimap detector over a reviewed YOLO set in `Input/perception_eval`; per-class precision/recall, calibration error, time per picture; exported to Recordings; refuses without a reviewed set). **V1 in code (v38.76):** `universal/perception/PerceptionMetrics` (IoU-matched precision/recall/F1 per class, reliability bins and expected calibration error, tracking misses / phantoms / identity switches / MOTA; tested).
 - [ ] Temporal state tested for ordering, missing events, stale data and transitions (Phase 12 C2, plus V4).
 - [ ] Strategic and tactical outputs evaluated against documented baselines (Phase 10, plus V5 fixtures); action stays behind the autonomy gate (Phase 12).
 - [ ] Companion/coaching capabilities supported by current source evidence (V7).

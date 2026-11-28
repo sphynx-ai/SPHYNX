@@ -201,6 +201,17 @@ open class YoloDetector(
         }
     }
 
+    /**
+     * Phase 15 V2: runs the detector once on a whole picture (the perception check), on the detector's own thread, and
+     * waits for it. Positions come back as fractions of the picture. Empty when no detector is loaded.
+     */
+    fun detectPicture(px: IntArray, w: Int, h: Int): List<Detection> {
+        if (interpreter == null) return emptyList()
+        val r = floatArrayOf(0f, 0f, 1f, 1f)
+        val crop = cropResize(px, w, h, r)
+        return worker.submit<List<Detection>> { infer(crop, r) }.get(30, java.util.concurrent.TimeUnit.SECONDS)
+    }
+
     // Nearest-neighbour crop + resize to the model's input size, as packed RGB ints
     private fun cropResize(px: IntArray, w: Int, h: Int, r: FloatArray): IntArray {
         val x0 = r[0] * w

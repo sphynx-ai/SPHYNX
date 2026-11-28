@@ -3920,6 +3920,12 @@ class MainActivity : Activity() {
             }.start()
         }
 
+        // Phase 15 V2: the minimap detector measured against a reviewed labelled set (Input/perception_eval)
+        btn("Run the perception check (reviewed set in Input/perception_eval)") {
+            com.sphynx.ai.PerceptionCheck.run(this) { m -> runOnUiThread { toast(m.lineSequence().first().take(220)) } }
+            toast("Perception check started")
+        }
+
         // Phase 12 C4: the coach's shadow-mode audit (its advice next to what was played)
         btn("Export the coach audit now (shadow mode)") {
             Thread {
