@@ -82,7 +82,7 @@
 | P1 plan, method, workloads, phone class | 38.53 | #144 | In code |
 | P2 pair recommender | 38.54 | #145 | In code |
 | P3 recommendations on the Model page | 38.55 | #146 | In code |
-| P4 configuration catalog and export | 38.56 | #147 | In code |
-| P5 guide, checklist, closing record | 38.57 | #148 | In code |
+| P4 configuration catalog and export | 38.56 | #147 (the ten-step PR) | In code |
+| P5 guide, checklist, closing record | 38.57 | #147 (the ten-step PR) | In code |
 
 So far the only verification is CI. No phone test has been run and no recommendation has been measured.

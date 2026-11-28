@@ -21,7 +21,10 @@ class WhatsNewTest {
         assertEquals(e.map { it.date }.sortedDescending(), e.map { it.date })
         // pull request numbers started again at 1 when the project moved to sphynx-ai/SPHYNX
         // (2026-11-13), so a number can appear twice: once before the move and once after
-        assertEquals(e.size, e.map { it.pr to (it.date >= "2026-11-14") }.toSet().size)
+        // except the pull requests listed as bundled (several steps in one), which may repeat
+        val single = e.filter { it.pr !in WhatsNew.BUNDLED_PRS }
+        assertEquals(single.size, single.map { it.pr to (it.date >= "2026-11-14") }.toSet().size)
+        for (b in WhatsNew.BUNDLED_PRS) assertTrue("bundled #$b is used", e.count { it.pr == b } > 1)
     }
 
     // one version step per merged pull request (owner, 2026-11-14): the newest entry carries the app's
