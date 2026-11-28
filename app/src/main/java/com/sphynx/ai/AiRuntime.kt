@@ -559,6 +559,7 @@ object AiRuntime {
         com.sphynx.game.MatchKind.current().takeIf { it != com.sphynx.game.MatchKind.Kind.UNKNOWN }?.let { sb.append(" | ").append(it.label) }
         sb.append("\nHero: ").append(GameStateTracker.verifiedHeroPanel()).append(" | spell: ").append(GameStateTracker.verifiedSpellPanel())
         if (s.phase.inMatch) sb.append("\nBuffs held: ").append(com.sphynx.vision.BuffEmblems.text())
+        CoachRuntime.gankPanelLine(s)?.let { sb.append("\n").append(it) }   // Phase 15 V7: advice only, never acted on
         sb.append("\nGemma: ").append(Roles.state(Roles.STRATEGIC))
         if (StrategicAdvisor.busyWith.isNotEmpty()) sb.append(" (").append(StrategicAdvisor.busyWith).append(")")
         sb.append(" | capture ").append("%.0f".format(FrameProcessor.processedFps)).append(" fps")
