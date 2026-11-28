@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.IMPROVED, "Phase 15: measuring how well Sphynx sees",
+            "Behind the scenes: the next phase is started. Sphynx can now measure its own seeing: how many of the real " +
+                "heroes and towers a detector finds and how many it makes up, how often a tracked enemy is mixed up with " +
+                "another, and whether its confidence matches how often it is right. The check on your phone comes next.",
+            pr = 167, needsDeviceCheck = true, version = "38.76"),
         Entry("2026-11-28", Kind.IMPROVED, "How a new game would be added",
             "Behind the scenes: the steps to add another MOBA (your approval first, a feasibility report, the adapter, " +
                 "its checks, a phone check) and the list of supported games (only MLBB) are written in " +
