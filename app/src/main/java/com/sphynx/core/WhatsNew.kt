@@ -24,6 +24,12 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.IMPROVED, "Recorded tracking situations checked every build",
+            "Behind the scenes: four recorded situations now test how Sphynx tracks enemies on the minimap every time the " +
+                "app is built: an enemy walking under your own icon keeps its identity, two enemies crossing are not " +
+                "swapped, a jungle monster's red bar never becomes a lasting enemy, and red specks next to your icon are " +
+                "never enemies.",
+            pr = 169, needsDeviceCheck = true, version = "38.78"),
         Entry("2026-11-28", Kind.NEW, "Check how well the minimap detector sees",
             "The Debug data page can run a perception check: put a set of minimap pictures whose boxes you have " +
                 "checked (for example a Roboflow export) in Sphynx-Storage/Input/perception_eval (images, labels and " +
