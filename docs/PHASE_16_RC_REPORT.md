@@ -58,3 +58,47 @@
 | K9 | No voice output (companion research R9) | Low | Owner (scope) | Not in the approved roadmap |
 | K10 | Automation (accessibility touches) and game policy (F5) | Policy | Owner | Automation stays out of any public release |
 
+## 5. Rollback and recovery plan (R3)
+
+- **On the phone:**
+  - **Version rollback:** `git checkout` the last good commit of `sphynx-test-branch` (each PR is one merge commit with its own version), rebuild and install over the top. The app id stays `com.sphynx`, so the settings and the permissions are kept.
+  - **Data recovery:**
+    - calibration comes back from the `Output` backups;
+    - keys come back from `Sphynx-Storage/Input`;
+    - models stay in `Input`.
+
+    None of these is in the app's private storage, so even an uninstall loses none of them (`docs/PHASE_5_PERMISSIONS_AND_DATA.md`).
+  - **Feature rollback without a rebuild:** every new feature has a switch that is off by default: supervised coach, Coach follows my marks, automatic online requests, Drafter / Builder and the Player. The emergency stop and the power button on the floating icon stop the AI at once.
+  - **Model rollback:** the Model page's role picker goes back to the previous model; a failed GPU load falls back to the CPU by itself (Phase 7 L4).
+- **In the repository:**
+  - A bad PR is undone with `git revert` of its merge commit, in a new PR into `sphynx-test-branch`. There is no force-push and no history rewrite.
+  - `main` holds only phone-tested work, so it stays the known-good fallback.
+
+## 6. Documentation index (R3)
+
+| For | Document |
+|---|---|
+| Roadmap and current state | `docs/MASTER_DEVELOPMENT_PLAN.md` (section 9) |
+| Architecture | `docs/adr/0001-layered-architecture.md`, `docs/PHASE_2_ARCHITECTURE_MAP.md`, `docs/contracts/UNIVERSAL_MATCH_STATE.md` |
+| Adding a game | `docs/ADAPTER_GUIDE.md`, `docs/PHASE_14_ADAPTER_ONBOARDING.md` |
+| Permissions and data | `docs/PHASE_5_PERMISSIONS_AND_DATA.md`, `docs/PHASE_16_SECURITY_PRIVACY_REVIEW.md` |
+| Compatibility | `docs/UNIVERSAL_COMPATIBILITY.md`, `docs/PHASE_7_LITERTLM_COMPAT.md`, `docs/PHASE_8_GGUF_PLAN.md` |
+| Model Lab | `docs/PHASE_9_MODEL_LAB_GUIDE.md` |
+| Benchmarks and evaluation | `docs/PHASE_10_BENCHMARK_GUIDE.md`, `docs/PHASE_10_BENCHMARK_PROTOCOL.md`, `docs/PHASE_10_EVAL_SETS.md` |
+| Model pairing | `docs/PHASE_11_PAIRING_METHOD.md`, `docs/PHASE_11_CONFIG_CATALOG.md` |
+| Coach and autonomy | `docs/PHASE_12_COORDINATION.md`, `docs/PHASE_12_AUTONOMY_GATES.md` |
+| MLBB intelligence | `docs/PHASE_13_MLBB_PLAN.md` |
+| Advanced intelligence | `docs/PHASE_15_INTELLIGENCE_PLAN.md` (guide: section 6), `docs/PHASE_15_COMPANION_RESEARCH.md` |
+| Brand | `docs/brand/` |
+
+## 7. Release recommendation (R3)
+
+**Recommendation: do not release yet. Keep the candidate on `sphynx-test-branch` for the owner's phone test.**
+
+1. **First, the owner's decision on K0** (where debug uploads go). This applies now, whether or not there is a release.
+2. **Then the phone test of Phases 9–16** (the combined checklist, section 8). Only tested work goes to `main`, by the owner's rule.
+3. **Before any build for people other than the owner:**
+   - fix K1: build the release in CI with keep rules, and run the lifecycle tests on it;
+   - measure on at least one entry-level and one other device (K3);
+   - decide on K6 and K10.
+4. A public release, a tag, a store listing or a rollout each need the owner's explicit approval. None is prepared here.
