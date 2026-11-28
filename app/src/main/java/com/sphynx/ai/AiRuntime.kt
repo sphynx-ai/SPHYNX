@@ -495,7 +495,8 @@ object AiRuntime {
                 com.sphynx.game.SkillOrder.of(hero), s.hud.upgradeReady)
             adviceDecision = d; adviceDecisionAt = now
             // Phase 12 C4: the coach's advice (budget 2) in the companion lines
-            val coach = CoachRuntime.coach(s, null, now)?.lines()?.joinToString("\n  ") ?: ""
+            val coach = ((CoachRuntime.coach(s, null, now)?.lines() ?: emptyList()) + listOfNotNull(CoachRuntime.contextLine(s, now)))
+                .joinToString("\n  ")
             advice = d.describe() + (small?.let { " | small model: ${it.label}" } ?: "") + "\n  " + skills +
                 (if (coach.isNotEmpty()) "\n  $coach" else "")
         } catch (t: Throwable) {
