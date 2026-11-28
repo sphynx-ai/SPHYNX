@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Release candidate: rollback plan and recommendation",
+            "docs/PHASE_16_RC_REPORT.md now has the rollback and recovery plan, an index of the user and developer " +
+                "documents and the release recommendation: not yet. First your decision on where debug data goes, then the " +
+                "phone test of Phases 9 to 16. Nothing changes in the app.",
+            pr = 177, needsDeviceCheck = true, version = "38.86"),
         Entry("2026-11-28", Kind.NEW, "Release candidate: test, compatibility and performance report",
             "docs/PHASE_16_RC_REPORT.md lists what CI tests, which devices and versions have evidence (one phone so far), " +
                 "what was measured and what was not, and the known-issues register. Nothing changes in the app.",

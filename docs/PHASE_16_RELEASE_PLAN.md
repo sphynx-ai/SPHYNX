@@ -25,9 +25,9 @@
 - [ ] Security / privacy review (R1). **Done (v38.84):** `docs/PHASE_16_SECURITY_PRIVACY_REVIEW.md` (F1 waits for the owner; F2 fixed).
 - [ ] Performance results: what is measured, and what is not yet (R2). **Done (v38.85):** section 3 (four measured on one phone; the rest not measured).
 - [ ] Known-issues register (R2). **Done (v38.85):** section 4 (K0–K10).
-- [ ] User / developer documentation index (R3).
-- [ ] Rollback / recovery plan (R3).
-- [ ] Release recommendation (R3).
+- [ ] User / developer documentation index (R3). **Done (v38.86):** RC report section 6.
+- [ ] Rollback / recovery plan (R3). **Done (v38.86):** RC report section 5.
+- [ ] Release recommendation (R3). **Done (v38.86):** RC report section 7: do not release yet.
 
 ## 4. Risks
 
