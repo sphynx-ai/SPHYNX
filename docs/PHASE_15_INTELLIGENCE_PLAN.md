@@ -94,13 +94,13 @@
 
 | Step | Version | PR | State |
 |---|---|---|---|
-| V1 perception metrics | 38.76 | see the RC report | In code |
-| V2 perception check on the phone | 38.77 | see the RC report | In code |
-| V3 tracking fixtures | 38.78 | see the RC report | In code |
-| V4 temporal context features | 38.79 | see the RC report | In code |
-| V5 whereabouts and gank warning | 38.80 | see the RC report | In code (experimental) |
-| V6 feedback marks | 38.81 | see the RC report | In code (off by default) |
-| V7 companion research, panel warning | 38.82 | see the RC report | Done (doc), in code (panel) |
-| V8 guide, register, checklist, closing | 38.83 | see the RC report | Done |
+| V1 perception metrics | 38.76 | #153 | In code |
+| V2 perception check on the phone | 38.77 | #154 | In code |
+| V3 tracking fixtures | 38.78 | #155 | In code |
+| V4 temporal context features | 38.79 | #156 | In code |
+| V5 whereabouts and gank warning | 38.80 | #157 | In code (experimental) |
+| V6 feedback marks | 38.81 | #158 | In code (off by default) |
+| V7 companion research, panel warning | 38.82 | #159 | Done (doc), in code (panel) |
+| V8 guide, register, checklist, closing | 38.83 | #160 | Done |
 
 So far the only verification is CI. Nothing has been tested on a phone, and no prediction is calibrated on real matches.

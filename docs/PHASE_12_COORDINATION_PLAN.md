@@ -84,12 +84,12 @@
 
 | Step | Version | PR | State |
 |---|---|---|---|
-| C1 coordinator and contracts | 38.58 | #149 | In code |
-| C2 match context | 38.59 | #150 | In code |
-| C3 staged-autonomy gates | 38.60 | #151 | In code |
-| C4 shadow mode, audit, coach lines | 38.61 | #152 | In code |
-| C5 supervised mode (off by default) | 38.62 | #153 | In code |
-| C6 post-match review | 38.63 | #154 | In code |
-| C7 scenario suite, guide, closing | 38.64 | #155 | In code |
+| C1 coordinator and contracts | 38.58 | #147 | In code |
+| C2 match context | 38.59 | #147 | In code |
+| C3 staged-autonomy gates | 38.60 | #147 | In code |
+| C4 shadow mode, audit, coach lines | 38.61 | #147 | In code |
+| C5 supervised mode (off by default) | 38.62 | #147 | In code |
+| C6 post-match review | 38.63 | #147 | In code |
+| C7 scenario suite, guide, closing | 38.64 | #147 | In code |
 
 So far the only verification is CI. Nothing has been tested on a phone, and no gate has been passed on real evidence.

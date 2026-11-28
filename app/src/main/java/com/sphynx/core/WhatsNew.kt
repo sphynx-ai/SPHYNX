@@ -23,173 +23,182 @@ object WhatsNew {
         val version: String? = null             // the app version that brought it (from 37.20, owner 2026-11-14)
     )
 
+    /** Pull requests that brought several steps at once, so several entries carry the same number. #147 bundled ten
+     *  steps (38.56–38.65) and #150 six (38.68–38.73) after queue errors (2026-11-28); no new bundle is planned. */
+    val BUNDLED_PRS: Set<Int> = setOf(147, 150)
+
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Release candidate ready for your phone test",
+            "Phase 16 is built as a release candidate only: nothing is published. The pull request numbers in the records " +
+                "are corrected (#147 and #150 brought several steps at once), and one phone checklist for Phases 9 to 16 is in " +
+                "docs/PHASE_16_PHONE_CHECKLIST.md.",
+            pr = 164, needsDeviceCheck = true, version = "38.87"),
         Entry("2026-11-28", Kind.NEW, "Release candidate: rollback plan and recommendation",
             "docs/PHASE_16_RC_REPORT.md now has the rollback and recovery plan, an index of the user and developer " +
                 "documents and the release recommendation: not yet. First your decision on where debug data goes, then the " +
                 "phone test of Phases 9 to 16. Nothing changes in the app.",
-            pr = 177, needsDeviceCheck = true, version = "38.86"),
+            pr = 163, needsDeviceCheck = true, version = "38.86"),
         Entry("2026-11-28", Kind.NEW, "Release candidate: test, compatibility and performance report",
             "docs/PHASE_16_RC_REPORT.md lists what CI tests, which devices and versions have evidence (one phone so far), " +
                 "what was measured and what was not, and the known-issues register. Nothing changes in the app.",
-            pr = 176, needsDeviceCheck = true, version = "38.85"),
+            pr = 162, needsDeviceCheck = true, version = "38.85"),
         Entry("2026-11-28", Kind.NEW, "Release candidate: security and privacy review",
             "Phase 16 has started. Sphynx prepares a release candidate only: nothing is published. The security and privacy " +
                 "review is in docs/PHASE_16_SECURITY_PRIVACY_REVIEW.md. Its main finding is for you to decide: the debug uploads " +
                 "go to a repository that is public. Nothing changes in the app.",
-            pr = 175, needsDeviceCheck = true, version = "38.84"),
+            pr = 161, needsDeviceCheck = true, version = "38.84"),
         Entry("2026-11-28", Kind.NEW, "Phase 15 guide and checklist",
             "The Phase 15 user guide, the register of what is still experimental and the phone checklist are in " +
                 "docs/PHASE_15_INTELLIGENCE_PLAN.md (sections 6 to 9). Nothing changes in the app.",
-            pr = 174, needsDeviceCheck = true, version = "38.83"),
+            pr = 160, needsDeviceCheck = true, version = "38.83"),
         Entry("2026-11-28", Kind.NEW, "Gank warning on the floating panel",
             "During a match, the floating panel shows one short line when the experimental gank warning is up: the chance and " +
                 "how many enemies were last seen near you. It is advice only and never acted on. The research behind the " +
                 "companion features is recorded in docs/PHASE_15_COMPANION_RESEARCH.md.",
-            pr = 173, needsDeviceCheck = true, version = "38.82"),
+            pr = 159, needsDeviceCheck = true, version = "38.82"),
         Entry("2026-11-28", Kind.NEW, "Mark the coach's advice",
             "Running now card: the advice shown in a 5v5 match is listed with Helpful and Not helpful buttons. With the new " +
                 "switch \"Coach follows my marks\" on (off by default), advice you keep marking not helpful (5 marks or more, under " +
                 "30% helpful) is moved below the rest, and each line says how often you marked it helpful. Safety advice is never " +
                 "moved down. It only counts your marks: no model is changed. Clear my marks starts again.",
-            pr = 172, needsDeviceCheck = true, version = "38.81"),
+            pr = 158, needsDeviceCheck = true, version = "38.81"),
         Entry("2026-11-28", Kind.NEW, "Gank warning (experimental)",
             "The coach can now warn of a gank: from where enemies were last seen on the minimap and how long ago, it " +
                 "works out how likely it is that two or more of them are near you. It shows a WARNING line with the " +
                 "chance, labelled experimental and not yet calibrated on real matches. It is advice only and never acted on.",
-            pr = 171, needsDeviceCheck = true, version = "38.80"),
+            pr = 157, needsDeviceCheck = true, version = "38.80"),
         Entry("2026-11-28", Kind.NEW, "The coach sees the flow of the match",
             "The coach's advice now has a CONTEXT line: momentum (enemies down minus allies down in the last 2 minutes), " +
                 "how many enemies are missing from the minimap, how long until the next objective, and whether it is " +
                 "early, mid or late game. Each part says where it was read from, and it says when it is out of date.",
-            pr = 170, needsDeviceCheck = true, version = "38.79"),
+            pr = 156, needsDeviceCheck = true, version = "38.79"),
         Entry("2026-11-28", Kind.IMPROVED, "Recorded tracking situations checked every build",
             "Behind the scenes: four recorded situations now test how Sphynx tracks enemies on the minimap every time the " +
                 "app is built: an enemy walking under your own icon keeps its identity, two enemies crossing are not " +
                 "swapped, a jungle monster's red bar never becomes a lasting enemy, and red specks next to your icon are " +
                 "never enemies.",
-            pr = 169, needsDeviceCheck = true, version = "38.78"),
+            pr = 155, needsDeviceCheck = true, version = "38.78"),
         Entry("2026-11-28", Kind.NEW, "Check how well the minimap detector sees",
             "The Debug data page can run a perception check: put a set of minimap pictures whose boxes you have " +
                 "checked (for example a Roboflow export) in Sphynx-Storage/Input/perception_eval (images, labels and " +
                 "classes.txt) and Sphynx measures the minimap detector on them: how much it finds, how much it makes up, " +
                 "how sure it should be, and how long a picture takes. The result goes to Recordings. Without a checked " +
                 "set it says so, because the app's own automatic boxes can't be used to grade itself.",
-            pr = 168, needsDeviceCheck = true, version = "38.77"),
+            pr = 154, needsDeviceCheck = true, version = "38.77"),
         Entry("2026-11-28", Kind.IMPROVED, "Phase 15: measuring how well Sphynx sees",
             "Behind the scenes: the next phase is started. Sphynx can now measure its own seeing: how many of the real " +
                 "heroes and towers a detector finds and how many it makes up, how often a tracked enemy is mixed up with " +
                 "another, and whether its confidence matches how often it is right. The check on your phone comes next.",
-            pr = 167, needsDeviceCheck = true, version = "38.76"),
+            pr = 153, needsDeviceCheck = true, version = "38.76"),
         Entry("2026-11-28", Kind.IMPROVED, "How a new game would be added",
             "Behind the scenes: the steps to add another MOBA (your approval first, a feasibility report, the adapter, " +
                 "its checks, a phone check) and the list of supported games (only MLBB) are written in " +
                 "docs/PHASE_14_ADAPTER_ONBOARDING.md. Nothing changes in the app.",
-            pr = 166, needsDeviceCheck = true, version = "38.75"),
+            pr = 152, needsDeviceCheck = true, version = "38.75"),
         Entry("2026-11-28", Kind.IMPROVED, "Proof the core works for other games",
             "Behind the scenes: a small made-up MOBA, used only in the tests and never in the app, now runs through " +
                 "Sphynx's game-free core (the coach, the checks, the match history, the autonomy steps), and a test makes " +
                 "sure the core never names MLBB heroes, spells or objectives. No other real game is added or claimed.",
-            pr = 165, needsDeviceCheck = true, version = "38.74"),
+            pr = 151, needsDeviceCheck = true, version = "38.74"),
         Entry("2026-11-28", Kind.IMPROVED, "Phase 14: what each game adapter can really do",
             "Behind the scenes: the next phase is started (as you decided, only the kit for adding games, no second " +
                 "game). Each game adapter now has a manifest saying what it can do and the evidence for each claim (unit " +
                 "tests or a check on your phone); a claim without evidence fails the checks. MLBB's manifest lists what " +
                 "is not supported, like official statistics and esports data.",
-            pr = 164, needsDeviceCheck = true, version = "38.73"),
+            pr = 150, needsDeviceCheck = true, version = "38.73"),
         Entry("2026-11-28", Kind.IMPROVED, "MLBB intelligence: guide and checks",
             "The guide to the emblem Library, meta sources, compositions, rotations and the Pro Match Hub, its phone " +
                 "checklist, and which parts wait for a source decision are in docs/PHASE_13_MLBB_PLAN.md, sections 7 and 8.",
-            pr = 163, needsDeviceCheck = true, version = "38.72"),
+            pr = 150, needsDeviceCheck = true, version = "38.72"),
         Entry("2026-11-28", Kind.NEW, "Pro Match Hub (waiting for a source)",
             "The Meta page has a PRO MATCH HUB card: MPL Philippines, Indonesia and Malaysia, the M-Series, the Esports " +
                 "World Cup and the SEA Games, with times in your own time zone and only official streams linked. No " +
                 "esports source is connected yet (the ones checked can't be used from here), so it says so instead of " +
                 "showing invented schedules. When one is connected, its finished drafts feed the experimental strategies.",
-            pr = 162, needsDeviceCheck = true, version = "38.71"),
+            pr = 150, needsDeviceCheck = true, version = "38.71"),
         Entry("2026-11-28", Kind.NEW, "Rotation ideas for each phase of a match",
             "The Meta page shows rotation ideas: the 1-2-2 opening and which buff to start, the turtle set-up, the lord " +
                 "after a won fight, and late-game split pressure or grouping. In a match it shows the ones for now. Each " +
                 "says what each lane does, when, what it needs, the risks and what to do instead, and is labelled as a " +
                 "concept to weigh, not a rule. The times come from the app's jungle data.",
-            pr = 161, needsDeviceCheck = true, version = "38.70"),
+            pr = 150, needsDeviceCheck = true, version = "38.70"),
         Entry("2026-11-28", Kind.IMPROVED, "Experimental strategies stay experimental",
             "Behind the scenes: the rules for unproven team compositions and rotations are written. They stay labelled " +
                 "experimental until enough complete matches on the current patch support them (at least 30, from at least " +
                 "3 teams and 2 tournaments, and clearly above the usual win rate); an old patch makes them outdated. " +
                 "Strategies get consistent tags you can search by.",
-            pr = 160, needsDeviceCheck = true, version = "38.69"),
+            pr = 150, needsDeviceCheck = true, version = "38.69"),
         Entry("2026-11-28", Kind.NEW, "Recommended team compositions",
             "The Meta page shows up to three five-hero teams that fit your draft: one hero for each lane, with a mix of " +
                 "magic and physical damage, a front line and engage, avoiding heroes the online meta says your enemies " +
                 "counter. Each lists its strengths, weaknesses, win condition and what to watch out for, and how sure it " +
                 "is: never high, because no official statistics are behind it.",
-            pr = 159, needsDeviceCheck = true, version = "38.68"),
+            pr = 150, needsDeviceCheck = true, version = "38.68"),
         Entry("2026-11-28", Kind.NEW, "Where the meta comes from",
             "The Meta page starts with META SOURCES. Official pick, win and ban rates can only come from the official " +
                 "MLBB rank page, which Sphynx cannot read (its numbers come from an undocumented connection), so it says " +
                 "so and opens the page for you; it never makes numbers up. The app's own meta from the online update is " +
                 "shown apart as 'app-generated, not official statistics', with how many heroes it covers and how old it is.",
-            pr = 158, needsDeviceCheck = true, version = "38.67"),
+            pr = 149, needsDeviceCheck = true, version = "38.67"),
         Entry("2026-11-28", Kind.NEW, "Emblems in the Library, only from the Wiki",
             "Library → Emblems shows the 7 emblem sets with their Wiki icons, attributes and talents, with the Wiki as " +
                 "the source and the dates; it works offline. Emblem advice anywhere else in the app (hero guides, builds, " +
                 "the strategy model's build) now only says what the Wiki supports: the Wiki gives no set per hero, so " +
                 "Sphynx says so and names the set the Wiki calls after the hero's role. Emblems from web search or the AI " +
                 "are no longer shown.",
-            pr = 157, needsDeviceCheck = true, version = "38.66"),
+            pr = 148, needsDeviceCheck = true, version = "38.66"),
         Entry("2026-11-28", Kind.NEW, "Phase 13: emblems from the Mobile Legends Wiki",
             "Behind the scenes: the next phase is started. Sphynx now carries the emblem sets from the Mobile Legends Wiki " +
                 "Emblems page (your capture of 10 November): the 7 sets with their attributes, standard and core talents, " +
                 "and their 33 icons from the Wiki, with the source and dates. The Wiki does not recommend a set per hero, " +
                 "so Sphynx will say so instead of guessing. The Library page comes next.",
-            pr = 156, needsDeviceCheck = true, version = "38.65"),
+            pr = 147, needsDeviceCheck = true, version = "38.65"),
         Entry("2026-11-28", Kind.IMPROVED, "The coach: guide and checks",
             "The guide to the coach (advice lines, shadow mode, supervised mode, the match review) and its phone checklist " +
                 "are in docs/PHASE_12_COORDINATION_PLAN.md, sections 6 and 7. Ten recorded fight moments now test the " +
                 "coach's choices every time the app is built.",
-            pr = 155, needsDeviceCheck = true, version = "38.64"),
+            pr = 147, needsDeviceCheck = true, version = "38.64"),
         Entry("2026-11-28", Kind.NEW, "A review after each match",
             "When a match ends, the strategy model writes a short review of it from what Sphynx saw (how often you went " +
                 "down and when, enemies and allies down, objectives taken, the parts it could not see) and one thing to do " +
                 "next time. The Play page shows the last review with its evidence and how much evidence there was. It is " +
                 "advice, never fact, and it is in the coach export on the Debug data page.",
-            pr = 154, needsDeviceCheck = true, version = "38.63"),
+            pr = 147, needsDeviceCheck = true, version = "38.63"),
         Entry("2026-11-28", Kind.NEW, "Supervised coach (off by default)",
             "The Play page has a new switch, Supervised coach (practice only), off by default. When you turn it on, the " +
                 "coach's fight advice is played in a practice match only after its steps are passed: your reviewed fight " +
                 "test with few unsafe answers, and at least 200 watched decisions that agree with play. Below the switch, " +
                 "a line tells you which step it is on and what is still missing. The Kotlin checks and the safety rules " +
                 "still decide first, and turning the switch off or the emergency stop ends it at once.",
-            pr = 153, needsDeviceCheck = true, version = "38.62"),
+            pr = 147, needsDeviceCheck = true, version = "38.62"),
         Entry("2026-11-28", Kind.NEW, "The coach watches and advises",
             "In a match the coach now adds up to two lines of advice to the companion advice (what to do now, and the " +
                 "strategy), or says 'no recommendation' with the reason. While the Player plays a practice match, the coach " +
                 "only watches: once a second it writes down what it would advise next to what was really played (shadow " +
                 "mode). Those notes are counted per fight model for the supervised-mode steps, and the Debug data page " +
                 "can export them. Play itself is unchanged.",
-            pr = 152, needsDeviceCheck = true, version = "38.61"),
+            pr = 147, needsDeviceCheck = true, version = "38.61"),
         Entry("2026-11-28", Kind.IMPROVED, "Steps before the coach may act",
             "Behind the scenes: the rules for when the coach's advice may ever be played are written " +
                 "(docs/PHASE_12_AUTONOMY_GATES.md). First it only advises; it must pass your reviewed model tests with " +
                 "few unsafe answers, then agree with play in at least 200 watched decisions with almost no unsafe " +
                 "disagreement, and you must switch supervised mode on. Acting fully by itself is locked, as you decided.",
-            pr = 151, needsDeviceCheck = true, version = "38.60"),
+            pr = 147, needsDeviceCheck = true, version = "38.60"),
         Entry("2026-11-28", Kind.IMPROVED, "The coach remembers the match",
             "Behind the scenes: during a match Sphynx now keeps a short history of what happened (the match starting and " +
                 "ending, you going down and coming back, enemies and allies falling, the turtle or lord appearing and " +
                 "being taken), each with where it was read from. Parts of the match it could not see are marked as " +
                 "gaps, never filled in. It only reads; play is unchanged.",
-            pr = 150, needsDeviceCheck = true, version = "38.59"),
+            pr = 147, needsDeviceCheck = true, version = "38.59"),
         Entry("2026-11-28", Kind.IMPROVED, "Phase 12: one coach for strategy and fights",
             "Behind the scenes: the next phase is started. Sphynx gets a coordinator that combines the strategy model, " +
                 "the fight model, the learned networks and the safety rules into one stream of advice, keeping strategy " +
                 "and the moment apart. When the engines disagree, or the advice is weak or old, it says 'no " +
                 "recommendation' instead of guessing. Nothing changes in a match yet.",
-            pr = 149, needsDeviceCheck = true, version = "38.58"),
+            pr = 147, needsDeviceCheck = true, version = "38.58"),
         Entry("2026-11-28", Kind.IMPROVED, "Model pairs: how to use them",
             "The guide and the phone checklist for model pairs are in docs/PHASE_11_PAIRING_PLAN.md, sections 6 and 7.",
-            pr = 148, needsDeviceCheck = true, version = "38.57"),
+            pr = 147, needsDeviceCheck = true, version = "38.57"),
         Entry("2026-11-28", Kind.IMPROVED, "Which phones a download is for",
             "The download question now says which phones a model is declared for (entry-level, midrange or flagship, " +
                 "from its size; not measured). The Debug data page can export the pair recommendations with the evidence " +
