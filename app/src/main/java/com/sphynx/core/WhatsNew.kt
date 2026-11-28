@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.IMPROVED, "How a new game would be added",
+            "Behind the scenes: the steps to add another MOBA (your approval first, a feasibility report, the adapter, " +
+                "its checks, a phone check) and the list of supported games (only MLBB) are written in " +
+                "docs/PHASE_14_ADAPTER_ONBOARDING.md. Nothing changes in the app.",
+            pr = 166, needsDeviceCheck = true, version = "38.75"),
         Entry("2026-11-28", Kind.IMPROVED, "Proof the core works for other games",
             "Behind the scenes: a small made-up MOBA, used only in the tests and never in the app, now runs through " +
                 "Sphynx's game-free core (the coach, the checks, the match history, the autonomy steps), and a test makes " +
