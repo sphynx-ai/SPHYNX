@@ -24,6 +24,13 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Check how well the minimap detector sees",
+            "The Debug data page can run a perception check: put a set of minimap pictures whose boxes you have " +
+                "checked (for example a Roboflow export) in Sphynx-Storage/Input/perception_eval (images, labels and " +
+                "classes.txt) and Sphynx measures the minimap detector on them: how much it finds, how much it makes up, " +
+                "how sure it should be, and how long a picture takes. The result goes to Recordings. Without a checked " +
+                "set it says so, because the app's own automatic boxes can't be used to grade itself.",
+            pr = 168, needsDeviceCheck = true, version = "38.77"),
         Entry("2026-11-28", Kind.IMPROVED, "Phase 15: measuring how well Sphynx sees",
             "Behind the scenes: the next phase is started. Sphynx can now measure its own seeing: how many of the real " +
                 "heroes and towers a detector finds and how many it makes up, how often a tracked enemy is mixed up with " +
