@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.IMPROVED, "Proof the core works for other games",
+            "Behind the scenes: a small made-up MOBA, used only in the tests and never in the app, now runs through " +
+                "Sphynx's game-free core (the coach, the checks, the match history, the autonomy steps), and a test makes " +
+                "sure the core never names MLBB heroes, spells or objectives. No other real game is added or claimed.",
+            pr = 165, needsDeviceCheck = true, version = "38.74"),
         Entry("2026-11-28", Kind.IMPROVED, "Phase 14: what each game adapter can really do",
             "Behind the scenes: the next phase is started (as you decided, only the kit for adding games, no second " +
                 "game). Each game adapter now has a manifest saying what it can do and the evidence for each claim (unit " +

@@ -36,9 +36,9 @@ The existing kit (`AdapterContractKit`, Phase 2) is the conformance suite: Phase
 
 - [ ] Adapter onboarding specification (K4).
 - [ ] Target-game feasibility reports: a template only; there is no target game by the owner's decision (K4).
-- [ ] Adapter implementations: MLBB, plus a test-only demo adapter; no new game (K3).
+- [ ] Adapter implementations: MLBB, plus a test-only demo adapter; no new game (K3). **In code (v38.74):** `testing/SdkDemoAdapter` (test only).
 - [ ] Capability manifests (K1). **In code (v38.73):** `universal/sdk/CapabilityManifest` (claims with evidence, unsupported features, source notes, JSON, support-matrix line; tested), `adapters/mlbb/MlbbManifest`, `AdapterContractKit.manifest` (the manifest must match its adapter; no claim without evidence).
-- [ ] Conformance and regression suites (K2, K3).
+- [ ] Conformance and regression suites (K2, K3). **In code (v38.74):** the kit (`AdapterContractKit`) with its manifest check; `testing/SdkDemoAdapter` (a made-up MOBA, test sources only) passes it and runs through `Coordinator`, `DecisionValidator`, `MatchContext` and `AutonomyGates` (`SecondAdapterTest`); the isolation test checks that the universal code's strings name no MLBB hero, spell, objective or the game itself.
 - [ ] Per-game support matrix (K1, K4).
 
 ## 5. Risks
