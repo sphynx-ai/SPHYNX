@@ -21,7 +21,7 @@ object PerceptionCheck {
     /** YOLO label lines ("class x y w h") as boxes; broken lines are skipped. */
     fun parseLabels(text: String): List<PerceptionMetrics.Box> = text.lines().mapNotNull { l ->
         val f = l.trim().split(Regex("\\s+")); if (f.size < 5) return@mapNotNull null
-        val n = f.map { it.toFloatOrNull() }; if (n.any { it == null }) return@mapNotNull null
+        val n = f.take(5).map { it.toFloatOrNull() }; if (n.any { it == null }) return@mapNotNull null   // extra fields (e.g. a confidence) are allowed
         PerceptionMetrics.Box(n[0]!!.toInt(), n[1]!!, n[2]!!, n[3]!!, n[4]!!)
     }
 
