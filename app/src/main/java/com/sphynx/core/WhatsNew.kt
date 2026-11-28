@@ -24,6 +24,12 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Mark the coach's advice",
+            "Running now card: the advice shown in a 5v5 match is listed with Helpful and Not helpful buttons. With the new " +
+                "switch \"Coach follows my marks\" on (off by default), advice you keep marking not helpful (5 marks or more, under " +
+                "30% helpful) is moved below the rest, and each line says how often you marked it helpful. Safety advice is never " +
+                "moved down. It only counts your marks: no model is changed. Clear my marks starts again.",
+            pr = 172, needsDeviceCheck = true, version = "38.81"),
         Entry("2026-11-28", Kind.NEW, "Gank warning (experimental)",
             "The coach can now warn of a gank: from where enemies were last seen on the minimap and how long ago, it " +
                 "works out how likely it is that two or more of them are near you. It shows a WARNING line with the " +
