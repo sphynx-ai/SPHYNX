@@ -71,6 +71,12 @@ object CoachRuntime {
     fun lines(nowMs: Long = System.currentTimeMillis()): List<String> =
         last?.takeIf { nowMs - coachAt < 3_000 }?.lines() ?: emptyList()
 
+    /** Phase 15 V5: an experimental gank warning from the enemies' last sightings, or null (advice only, never acted on). */
+    fun gankLine(s: GameState, nowMs: Long = System.currentTimeMillis()): String? = try {
+        val seen = com.sphynx.game.GameMemory.sightings(s.ts).mapIndexed { i, (x, y, age) -> com.sphynx.universal.predict.Whereabouts.LastSeen("e$i", x, y, age) }
+        com.sphynx.universal.predict.Whereabouts.risk(seen, s.minimapSelf, com.sphynx.game.GameMemory.SPEED).warning?.let { "WARNING · $it" }
+    } catch (t: Throwable) { null }
+
     /** Phase 15 V4: one line of context evidence for the coach (momentum, missing enemies, next objective, stage). */
     fun contextLine(s: GameState, nowMs: Long = System.currentTimeMillis()): String? = try {
         val f = com.sphynx.universal.coach.ContextFeatures.features(context, nowMs, s.matchSec.takeIf { it >= 0 },

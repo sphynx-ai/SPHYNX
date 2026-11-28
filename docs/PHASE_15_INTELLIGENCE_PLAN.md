@@ -44,7 +44,7 @@
 - [ ] Temporal state tested for ordering, missing events, stale data and transitions (Phase 12 C2, plus V4). **V4 in code (v38.79):** `universal/coach/ContextFeatures` (momentum over 2 min, missing enemies, next objective from the adapter's objectives, stage; provenance per line; out-of-date marker; tested), `CoachRuntime.contextLine` in the companion advice.
 - [ ] Strategic and tactical outputs evaluated against documented baselines (Phase 10, plus V5 fixtures); action stays behind the autonomy gate (Phase 12).
 - [ ] Companion/coaching capabilities supported by current source evidence (V7).
-- [ ] Adaptive/predictive recommendations evaluated, with sample sizes and confidence disclosed (V5, V6).
+- [ ] Adaptive/predictive recommendations evaluated, with sample sizes and confidence disclosed (V5, V6). **V5 in code (v38.80):** `universal/predict/Whereabouts` (a likely circle per enemy, growing with time at walking speed and fading by 45 s; gank risk = the chance at least one is within reach; a warning only with 2+ contributing enemies and a risk of at least 50%; labelled experimental and not calibrated; tested on fixtures), `GameMemory.sightings`, `CoachRuntime.gankLine` in the companion advice. Calibration needs real matches; the V1 calibration metric is ready for it.
 - [ ] Confidence, provenance, freshness, limitations and fallback exposed for each capability (V4–V7).
 - [ ] Experimental components labelled; device cost measured on the phone (Phase 10 harness for the models; V2 timing for the detector).
 
