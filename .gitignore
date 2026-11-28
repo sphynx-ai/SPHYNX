@@ -34,3 +34,8 @@ Thumbs.db
 app/src/main/cpp/llama.cpp/ggml/src/ggml-cpu/arch/x86/
 tools/native-test/build/
 app/src/main/cpp/llama.cpp/ggml/src/ggml-vulkan/
+
+# Phase 16 R1 (security review): release signing secrets never go into Git
+release.properties
+*.jks
+*.keystore
