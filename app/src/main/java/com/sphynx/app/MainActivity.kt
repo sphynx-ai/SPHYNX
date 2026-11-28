@@ -2570,7 +2570,7 @@ class MainActivity : Activity() {
             val hub = com.sphynx.adapters.mlbb.MlbbProHub
             val hc = card()
             cardHeader(hc, "PRO MATCH HUB", "no source yet", T.MUTED)
-            cardNote(hc, hub.NotConnected.status() + "\n\nCompetitions: " + hub.COMPETITIONS.joinToString { it.name } +
+            cardNote(hc, com.sphynx.adapters.mlbb.MlbbProHub.NotConnected.status() + "\n\nCompetitions: " + hub.COMPETITIONS.joinToString { it.name } +
                 ".\nTimes will show in your time zone (" + java.time.ZoneId.systemDefault().id + "); only official streams are linked.")
         }
         text("Live patch meta from the web (Groq). Saved on the phone; the Player, Builder and Drafter use it.", 13f, color = T.MUTED)
