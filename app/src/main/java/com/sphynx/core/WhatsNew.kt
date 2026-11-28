@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Gank warning on the floating panel",
+            "During a match, the floating panel shows one short line when the experimental gank warning is up: the chance and " +
+                "how many enemies were last seen near you. It is advice only and never acted on. The research behind the " +
+                "companion features is recorded in docs/PHASE_15_COMPANION_RESEARCH.md.",
+            pr = 173, needsDeviceCheck = true, version = "38.82"),
         Entry("2026-11-28", Kind.NEW, "Mark the coach's advice",
             "Running now card: the advice shown in a 5v5 match is listed with Helpful and Not helpful buttons. With the new " +
                 "switch \"Coach follows my marks\" on (off by default), advice you keep marking not helpful (5 marks or more, under " +
