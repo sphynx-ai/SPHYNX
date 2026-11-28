@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "Gank warning (experimental)",
+            "The coach can now warn of a gank: from where enemies were last seen on the minimap and how long ago, it " +
+                "works out how likely it is that two or more of them are near you. It shows a WARNING line with the " +
+                "chance, labelled experimental and not yet calibrated on real matches. It is advice only and never acted on.",
+            pr = 171, needsDeviceCheck = true, version = "38.80"),
         Entry("2026-11-28", Kind.NEW, "The coach sees the flow of the match",
             "The coach's advice now has a CONTEXT line: momentum (enemies down minus allies down in the last 2 minutes), " +
                 "how many enemies are missing from the minimap, how long until the next objective, and whether it is " +

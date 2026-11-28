@@ -17,7 +17,7 @@ object GameMemory {
 
     class Enemy(var x: Float, var y: Float, var lastSeen: Long, val firstSeen: Long)
 
-    private const val SPEED = 0.025f        // minimap units per second (walking hero)
+    const val SPEED = 0.025f                // minimap units per second (walking hero)
     private const val FORGET_MS = 45_000L
     private val enemies = ArrayList<Enemy>()
     private val hurtTimes = ArrayDeque<Long>()
@@ -56,6 +56,10 @@ object GameMemory {
     // enemies not on the minimap right now but seen in the last 45 s
     @Synchronized
     fun missing(now: Long): List<Enemy> = enemies.filter { now - it.lastSeen in 2500..FORGET_MS }
+
+    /** Phase 15 V5: every remembered enemy's last minimap position and how long ago it was seen (copies). */
+    @Synchronized
+    fun sightings(now: Long): List<Triple<Float, Float, Long>> = enemies.map { Triple(it.x, it.y, now - it.lastSeen) }
 
     // How many missing enemies could be at this minimap spot now (0 = none, each one up to 1,
     // fading as the memory gets old and their possible area grows)
