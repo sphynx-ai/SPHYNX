@@ -71,6 +71,13 @@ object CoachRuntime {
     fun lines(nowMs: Long = System.currentTimeMillis()): List<String> =
         last?.takeIf { nowMs - coachAt < 3_000 }?.lines() ?: emptyList()
 
+    /** Phase 15 V4: one line of context evidence for the coach (momentum, missing enemies, next objective, stage). */
+    fun contextLine(s: GameState, nowMs: Long = System.currentTimeMillis()): String? = try {
+        val f = com.sphynx.universal.coach.ContextFeatures.features(context, nowMs, s.matchSec.takeIf { it >= 0 },
+            com.sphynx.adapters.mlbb.MlbbKnowledge.objectives, com.sphynx.game.GameMemory.missing(s.ts).size, null)
+        f.lines.takeIf { it.isNotEmpty() }?.let { "CONTEXT · " + it.joinToString(" · ") }
+    } catch (t: Throwable) { null }
+
     /**
      * Shadow mode: once a second, the coach's tactical advice next to what the play loop [played], counted for the gates and
      * written to the audit log. It never changes [played].

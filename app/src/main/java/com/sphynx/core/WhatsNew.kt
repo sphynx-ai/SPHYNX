@@ -24,6 +24,11 @@ object WhatsNew {
     )
 
     val ENTRIES: List<Entry> = listOf(
+        Entry("2026-11-28", Kind.NEW, "The coach sees the flow of the match",
+            "The coach's advice now has a CONTEXT line: momentum (enemies down minus allies down in the last 2 minutes), " +
+                "how many enemies are missing from the minimap, how long until the next objective, and whether it is " +
+                "early, mid or late game. Each part says where it was read from, and it says when it is out of date.",
+            pr = 170, needsDeviceCheck = true, version = "38.79"),
         Entry("2026-11-28", Kind.IMPROVED, "Recorded tracking situations checked every build",
             "Behind the scenes: four recorded situations now test how Sphynx tracks enemies on the minimap every time the " +
                 "app is built: an enemy walking under your own icon keeps its identity, two enemies crossing are not " +
