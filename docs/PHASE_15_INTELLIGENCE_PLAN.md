@@ -1,6 +1,6 @@
 # Phase 15 — Advanced Game Intelligence: audit and execution plan
 
-**Status:** **APPROVED by the owner 2026-11-28**, together with Phases 11–16. Autonomy stays at the Phase 12 limit: a supervised mode, off by default. Everything new in this phase is **advice only** and labelled **experimental** until measured. IN PROGRESS.
+**Status:** **APPROVED by the owner 2026-11-28**, together with Phases 11–16. Autonomy stays at the Phase 12 limit: a supervised mode, off by default. Everything new in this phase is **advice only** and labelled **experimental** until measured. **All steps V1–V8 built (v38.76–v38.83); phone test pending** (sections 6–9).
 **Based on:** `sphynx-test-branch` at v38.75 (built), read from the code. No phone was used for this plan.
 
 ## 1. Role for this phase (roadmap 3.1)
@@ -52,3 +52,55 @@
 
 - **Ground truth:** the automatic labels come partly from the detector itself, so measuring against them would be circular. V2 therefore accepts only a set the owner has reviewed, and says so when there is none.
 - **Prediction honesty:** whereabouts are likelihoods with a radius, not positions. They stay experimental and are never acted on.
+
+## 6. User guide
+
+- **Perception check** (Debug data page): put a **reviewed** YOLO set (pictures plus labels, for example exported from Roboflow after you checked every box) in `Sphynx-Storage/Input/perception_eval/`. Then start the check. It runs the minimap detector over the set and reports, per class:
+  - precision, recall and F1;
+  - the calibration error;
+  - the time per picture.
+
+  The report is exported to Recordings and uploaded. Without a reviewed set, it says so and does nothing.
+- **Context line** (companion advice, any match): `CONTEXT ·` with the momentum over the last 2 minutes, missing enemies, the next objective and the stage. Each part says where it comes from; old data is marked out of date.
+- **Gank warning** (companion advice and the floating panel, in a match): `WARNING · gank risk …%` or `GANK RISK …% · N near (experimental)`. It appears when at least two enemies were last seen near you recently and the estimated chance is 50% or more. It is **experimental and not calibrated**, and never acted on.
+- **Mark the coach's advice** (Play page, *Running now* card): the last advice shown in a 5v5 match, each with **Helpful** / **Not helpful**.
+  - With *Coach follows my marks* on (off by default), advice you keep marking not helpful moves below the rest. That takes 5 marks or more, under 30% helpful.
+  - Each line says how often you marked it helpful. Safety advice is never moved down.
+  - *Clear my marks* starts again. Nothing is kept to mark in Solo practice vs Computer.
+
+## 7. Experimental register
+
+| Capability | Label | Measured? | What would validate it |
+|---|---|---|---|
+| Detector metrics on the phone (V2) | measured once a reviewed set exists | not yet: no reviewed set | the owner's reviewed `perception_eval` set, a run, and its export |
+| Tracking thresholds (V3) | regression limits | on synthetic fixtures only (CI) | real recorded sequences with reviewed identities |
+| Context features (V4) | evidence lines | unit tests only | phone check that the lines match the match |
+| Whereabouts / gank warning (V5, V7) | **experimental, not calibrated** | fixtures only | V1 calibration (reliability bins) on recorded real ganks |
+| Feedback reordering (V6) | counting, off by default | unit tests only | the owner's marks over several matches |
+| Companion research (V7) | public sources, vendor claims unverified | — | — |
+
+## 8. Phone checklist (version 38.83)
+
+1. Debug data → perception check with no `Input/perception_eval` folder: it says that a reviewed set is needed, and runs nothing.
+2. With a small reviewed set in `Input/perception_eval/`: the check reports per-class precision, recall, F1, the calibration error and the time per picture. The export is in Recordings and gets uploaded.
+3. In a 5v5 match: the companion advice shows a `CONTEXT ·` line (stage, momentum after a kill, the next objective).
+4. In a match where two or more enemies were seen near you a few seconds ago: a `WARNING · gank risk` line appears in the advice, and `GANK RISK …% · N near (experimental)` appears on the floating panel. Nothing is tapped because of it.
+5. After a 5v5 match: the Running now card lists recent advice with Helpful / Not helpful. A tap removes the line and raises the count.
+6. Mark one kind of advice *Not helpful* 5 times, then turn on *Coach follows my marks*. In the next match, that advice is listed after the other one and says "moved down: you marked it helpful 0 of 5".
+7. In Solo practice vs Computer: nothing appears to mark.
+8. *Clear my marks*: the counts are gone.
+
+## 9. Closing record
+
+| Step | Version | PR | State |
+|---|---|---|---|
+| V1 perception metrics | 38.76 | see the RC report | In code |
+| V2 perception check on the phone | 38.77 | see the RC report | In code |
+| V3 tracking fixtures | 38.78 | see the RC report | In code |
+| V4 temporal context features | 38.79 | see the RC report | In code |
+| V5 whereabouts and gank warning | 38.80 | see the RC report | In code (experimental) |
+| V6 feedback marks | 38.81 | see the RC report | In code (off by default) |
+| V7 companion research, panel warning | 38.82 | see the RC report | Done (doc), in code (panel) |
+| V8 guide, register, checklist, closing | 38.83 | see the RC report | Done |
+
+So far the only verification is CI. Nothing has been tested on a phone, and no prediction is calibrated on real matches.
