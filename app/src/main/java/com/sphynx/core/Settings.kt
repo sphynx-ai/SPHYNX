@@ -283,6 +283,8 @@ object Cfg {
     // Phase 12 C5 (owner, 2026-11-28: "up to supervised mode"): the coach's fight advice may be played only with this ON
     // and its gates passed; OFF on a new install
     var supervisedOn: Boolean get() = b("coach_supervised", false); set(v) = put("coach_supervised", v)
+    // Phase 15 V6: the player's helpful / not helpful marks reorder the coach's lines; OFF on a new install
+    var coachFeedbackOn: Boolean get() = b("coach_feedback_on", false); set(v) = put("coach_feedback_on", v)
 
     // ---- auto quick buy (item swap when about to die) ----
     var qbOn: Boolean get() = b("qb_on", false); set(v) = put("qb_on", v)

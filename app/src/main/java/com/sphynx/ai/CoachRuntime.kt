@@ -67,6 +67,41 @@ object CoachRuntime {
             .also { last = it; coachAt = nowMs }
     } catch (t: Throwable) { null }
 
+    // ---- Phase 15 V6: feedback (counting the player's marks, not learning; OFF by default) ----
+
+    private const val FEEDBACK = "coach_feedback"
+    /** The advice recently shown, newest first (at most 5 distinct kind + stage), for the player to mark. */
+    data class Shown(val line: String, val key: com.sphynx.universal.coach.Feedback.Key, val atMs: Long)
+    private val recent = ArrayList<Shown>()
+    fun recentShown(): List<Shown> = synchronized(recent) { recent.toList() }
+
+    fun book() = com.sphynx.universal.coach.Feedback.Book.decode(com.sphynx.core.Cfg.raw(FEEDBACK))
+    @Synchronized fun mark(key: com.sphynx.universal.coach.Feedback.Key, helpful: Boolean) {
+        com.sphynx.core.Cfg.setRaw(FEEDBACK, book().mark(key, helpful).encode())
+        synchronized(recent) { recent.removeAll { it.key == key } }
+    }
+    fun clearFeedback() = com.sphynx.core.Cfg.setRaw(FEEDBACK, null)
+
+    fun stageLabel(matchSec: Int): String = com.sphynx.universal.coach.ContextFeatures.stage(matchSec.takeIf { it >= 0 },
+        com.sphynx.adapters.mlbb.MlbbKnowledge.objectives).label
+
+    /** The coach's lines for the companion advice: with the switch on, reordered and annotated by the player's marks. */
+    fun panelLines(out: com.sphynx.universal.coach.Coordinator.Output, matchSec: Int, nowMs: Long): List<String> {
+        if (out.shown.isEmpty()) return out.lines()
+        val stage = stageLabel(matchSec)
+        // nothing kept to mark in Solo practice vs Computer (calibration only; owner rule)
+        if (com.sphynx.learning.LearnGate.on()) synchronized(recent) {
+            for (r in out.shown) {
+                val k = com.sphynx.universal.coach.Feedback.Key(r.kind.name, stage)
+                recent.removeAll { it.key == k }
+                recent.add(0, Shown(r.line(), k, nowMs))
+            }
+            while (recent.size > 5) recent.removeAt(recent.size - 1)
+        }
+        if (!com.sphynx.core.Cfg.coachFeedbackOn) return out.lines()
+        return com.sphynx.universal.coach.Feedback.rank(out.shown, stage, book()).map { it.line }
+    }
+
     /** The panel's coach lines (budget 2), or empty when the coach has nothing fresh. */
     fun lines(nowMs: Long = System.currentTimeMillis()): List<String> =
         last?.takeIf { nowMs - coachAt < 3_000 }?.lines() ?: emptyList()

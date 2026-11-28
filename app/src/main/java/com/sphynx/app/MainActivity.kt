@@ -1177,6 +1177,46 @@ class MainActivity : Activity() {
         val gateLine = cardNote(cd)
         upd { gateLine.text = "Coach: " + (try { com.sphynx.ai.CoachRuntime.gate(this).text() } catch (t: Throwable) { "-" }) +
             (if (com.sphynx.ai.CoachRuntime.supervisedActive) " · acting (supervised)" else "") }
+        // Phase 15 V6: the player's helpful / not helpful marks (counting, not learning); OFF by default
+        cardSwitchRow(cd, "Coach follows my marks", Cfg.coachFeedbackOn) { Cfg.coachFeedbackOn = it }.second.text =
+            "When on, advice you keep marking not helpful (5 marks or more, under 30% helpful) is moved below the rest, " +
+                "and each line says how often you marked it helpful. Safety advice is never moved down. Counting only: no model changes. Off by default"
+        val marksBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        cd.addView(marksBox)
+        var marksShown: List<String>? = null
+        upd {
+            val rs = com.sphynx.ai.CoachRuntime.recentShown()
+            val sig = rs.map { it.key.text() + it.atMs } + com.sphynx.ai.CoachRuntime.book().total.toString()
+            if (sig == marksShown) return@upd
+            marksShown = sig
+            marksBox.removeAllViews()
+            val b = com.sphynx.ai.CoachRuntime.book()
+            marksBox.addView(TextView(this).apply {
+                textSize = 13f; setTextColor(c(T.MUTED)); setPadding(0, dp(4), 0, dp(2))
+                text = "MARK THE COACH'S ADVICE (${b.total} marks so far)" +
+                    if (rs.isEmpty()) ": the advice shown in a 5v5 match appears here to mark" else ""
+            })
+            for (r in rs) {
+                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+                row.addView(TextView(this).apply { text = "${r.line} · ${r.key.stage}"; textSize = 13f; setTextColor(c(T.STRONG)) },
+                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                for ((label, helpful) in listOf("Helpful" to true, "Not helpful" to false)) row.addView(Button(this).apply {
+                    text = label; styleButton(this); contentDescription = "$label: ${r.line}"
+                    setOnClickListener { com.sphynx.ai.CoachRuntime.mark(r.key, helpful); marksShown = null }
+                }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)))
+                marksBox.addView(row)
+            }
+            val counted = b.stats.entries.filter { it.value.n > 0 }.sortedByDescending { it.value.n }.take(6)
+            if (counted.isNotEmpty()) marksBox.addView(TextView(this).apply {
+                textSize = 13f; setTextColor(c(T.MUTED))
+                text = counted.joinToString("\n") { (k, st) -> "${k.kind.lowercase().replace('_', ' ')} (${k.stage}): ${st.text()}" +
+                    if (st.rejected) " · moved down when the switch is on" else "" }
+            })
+            if (b.total > 0) marksBox.addView(Button(this).apply {
+                text = "Clear my marks"; styleButton(this)
+                setOnClickListener { com.sphynx.ai.CoachRuntime.clearFeedback(); marksShown = null }
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)))
+        }
         // Phase 12 C6: the last match's review by the strategic model, with its evidence
         val reviewLine = cardNote(cd)
         upd { reviewLine.text = com.sphynx.ai.CoachRuntime.lastReview?.let { r ->
